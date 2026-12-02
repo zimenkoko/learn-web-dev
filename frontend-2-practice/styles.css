@@ -1,13 +1,76 @@
-/* Стили страницы.
-   Скопируйте с предудущей практики. */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --ink: #20332c;
+  --lime: #d3ef92;
+  --sage: #e6ebdf;
+  --paper: #f7f4ed;
+  --muted: #59665f;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: #e7e7e5;
+}
+* { box-sizing: border-box; }
+.page { max-width: 1024px; margin: 0 auto; background: white; }
+h1, h2, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, a { cursor: pointer; }
+button { border: 0; background: var(--sage); color: var(--ink); font: inherit; font-weight: 700; }
+button:focus-visible, a:focus-visible { outline: 3px solid #728139; outline-offset: 3px; }
+button:enabled:hover { background: #cedac7; }
+.masthead, .footer { background: var(--ink); color: white; }
+.masthead, .menu, .step, .heading, .month-bar, .arrows, .summary, .credits { display: flex; align-items: center; }
+.masthead, .month-bar, .summary, .credits { justify-content: space-between; }
+.masthead { padding: 0 48px; min-height: 60px; }
+.brand { font-size: 24px; }
+.brand, .booking-link, .footer h2, .credits a { color: var(--lime); }
+.menu { gap: 30px; font-size: 14px; font-weight: 700; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 22px 48px; gap: 14px; }
+.step { gap: 9px; font-size: 14px; }
+.number { display: grid; place-items: center; width: 28px; height: 28px; background: var(--sage); border-radius: 50%; font-weight: 700; }
+.step[aria-current] { font-weight: 700; }
+.step[aria-current] .number, button[aria-pressed=true], .continue { background: var(--ink); color: white; }
+.booking { padding: 36px 48px 64px; background: var(--paper); }
+.heading { gap: 26px; margin-bottom: 24px; }
+h1 { font-size: 32px; line-height: 1.24; }
+.counter { font-weight: 700; color: var(--muted); white-space: nowrap; }
+.panels { display: grid; grid-template-columns: 516fr 380fr; gap: 32px; align-items: start; }
+.card { border: 1px solid #d6d8d0; border-radius: 8px; background: white; padding: 20px 24px 24px; }
+h2 { font-size: 24px; line-height: 1.25; }
+.month-bar { margin-bottom: 16px; }
+.arrows { gap: 4px; }
+.arrows button { width: 30px; height: 32px; border-radius: 4px; background: transparent; font-size: 23px; }
+.days { display: grid; grid-template-columns: repeat(7, 36px); justify-content: space-between; gap: 4px 0; }
+.weekday, .day { text-align: center; font-size: 15px; }
+.weekday { color: var(--muted); font-weight: 600; line-height: 32px; }
+.day { width: 36px; height: 36px; border-radius: 50%; }
+.slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+.slot { min-height: 48px; border-radius: 5px; }
+button:disabled { background: #f1f0ec; color: #777b74; cursor: default; }
+.slot:disabled { text-decoration: line-through; }
+.summary { gap: 16px; margin-top: 32px; }
+.continue { padding: 10px 24px; min-height: 40px; border-radius: 6px; }
+.continue:enabled:hover, button[aria-pressed=true]:hover { background: #385445; }
+.footer { padding: 58px 48px 40px; }
+.details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.footer h2 { font-size: 20px; margin-bottom: 10px; }
+.footer p { font-size: 14px; line-height: 1.5; color: #e0e5df; }
+.credits { border-top: 1px solid #495a50; margin-top: 38px; padding-top: 24px; font-size: 12px; }
+@media (max-width: 760px) {
+  .masthead, .steps, .booking, .footer { padding-inline: 20px; }
+  .menu { gap: 12px; flex-wrap: wrap; }
+  .step { flex-direction: column; text-align: center; font-size: 12px; }
+  .steps { gap: 4px; }
+  .panels { grid-template-columns: 1fr; gap: 16px; }
+  .details { grid-template-columns: 1fr; gap: 20px; }
+  .heading { gap: 12px; }
+  h1 { font-size: 26px; }
+}
+@media (max-width: 440px) {
+  .masthead { align-items: flex-start; flex-direction: column; gap: 10px; padding-block: 14px; }
+  .card { padding-inline: 12px; }
+  .days { grid-template-columns: repeat(7, 1fr); justify-items: center; }
+  .day { width: 32px; height: 32px; }
+  .summary { align-items: stretch; flex-direction: column; }
 }
 
-body {
-  min-height: 100vh;
-  font-family: sans-serif;
-}
+#month::first-letter, .summary strong::first-letter { text-transform: uppercase; }

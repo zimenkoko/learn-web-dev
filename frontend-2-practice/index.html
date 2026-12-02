@@ -1,14 +1,61 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <!-- Перенесите вашу верстку. Удалите статичные данные. Подключите скрипт -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дата и время записи — Бритва</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+  <header class="masthead">
+    <strong class="brand">БРИТВА</strong>
+    <nav class="menu" aria-label="Меню барбершопа">
+      <span>Услуги</span><span>Мастера</span><span>Отзывы</span>
+      <a href="#contacts">Контакты</a><a class="booking-link" href="#booking">Запись</a>
+    </nav>
+  </header>
+  <ol class="steps" aria-label="Этапы записи">
+    <li class="step"><span class="number">1</span>Мастер</li>
+    <li class="step"><span class="number">2</span>Услуги</li>
+    <li class="step" aria-current="step"><span class="number">3</span>Дата и время</li>
+    <li class="step"><span class="number">4</span>Контакты</li>
+    <li class="step"><span class="number">5</span>Проверка</li>
+  </ol>
+  <main class="booking" id="booking">
+    <div class="heading"><span class="counter">03 / 05</span><h1>Выберите дату и время</h1></div>
+    <div class="panels">
+      <section class="card calendar" aria-labelledby="month">
+        <div class="month-bar"><h2 id="month"></h2>
+          <div class="arrows">
+            <button type="button" aria-label="Предыдущий месяц">‹</button>
+            <button type="button" aria-label="Следующий месяц">›</button>
+          </div>
+        </div>
+        <div class="days">
+          <span class="weekday">Пн</span>
+          <span class="weekday">Вт</span>
+          <span class="weekday">Ср</span>
+          <span class="weekday">Чт</span>
+          <span class="weekday">Пт</span>
+          <span class="weekday">Сб</span>
+          <span class="weekday">Вс</span>
+        </div><div class="days" id="dates"></div>
+      </section>
+      <section class="card times" aria-labelledby="hours">
+        <h2 id="hours">Свободное время</h2>
+        <div class="slots"></div>
+      </section>
     </div>
-  </body>
+    <div class="summary"><strong aria-live="polite"></strong><button class="continue" type="button">Продолжить</button></div>
+  </main>
+  <footer class="footer" id="contacts">
+    <div class="details">
+      <section><h2>БРИТВА</h2><p>Мужские стрижки и уход за бородой<br>в Москве, на Лесной.</p></section>
+      <section><h2>Контакты</h2><p>Москва, ул. Лесная, 12<br>Метро «Белорусская»</p></section>
+      <section><h2>Часы работы</h2><p>Пн–Пт 10:00–21:00<br>Сб–Вс 10:00–20:00</p></section>
+    </div>
+    <div class="credits"><span>© 2026 Барбершоп «Бритва»</span><a href="#booking">Онлайн-запись</a></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
 </html>
